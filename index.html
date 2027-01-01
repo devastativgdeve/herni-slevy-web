@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zlatá skříň — slevy na PC hry</title>
+  <meta name="description" content="Srovnávejte nejlepší slevy na populární PC hry. Hledejte, filtrujte platformy a měňte mezi CZK a EUR.">
+  <meta name="theme-color" content="#07070b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Zlatá skříň — domů">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.8 20.2 11l9.2 1.3-6.7 6.5 1.6 9.1L16 23.4 8.9 27.9l1.6-9.1L2.6 12.3l9.2-1.3L16 2.8Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M16 9.5 17.7 14l4.8.7-3.5 3.4.8 4.8L16 19.4l-4.3 2.5.8-4.8L3.5 14.7l4.8-.7L16 9.5Z" fill="currentColor" opacity=".85"/>
+          </svg>
+        </span>
+        <span class="brand-text">ZLATÁ <em>SKŘÍŇ</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Hlavní navigace">
+        <a href="#hry">Slevy</a>
+        <a href="#tyden">Hra týdne</a>
+        <a href="#jak">Jak to funguje</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="currency-switch" role="group" aria-label="Vyberte měnu">
+          <button type="button" class="currency active" data-currency="CZK" aria-pressed="true">CZK</button>
+          <button type="button" class="currency" data-currency="EUR" aria-pressed="false">EUR</button>
+        </div>
+        <span class="rate-note" id="rateNote">1 EUR = 25 Kč</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> PC slevy · přehled pro tebe</p>
+          <h1>Slevy, <em>které stojí</em> za to.</h1>
+          <p class="hero-text">
+            Srovnáváme nejlepší nabídky na populární PC hry. Jedno místo pro jasně zobrazené slevy,
+            volbu platformy i měny — a detail, který rozhodne, jestli má smysl koupit hned.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#hry">
+              Prohlédnout slevy
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#tyden">
+              Hra týdne
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 16V4m0 0h9m0 0L9 9m6-5-6 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>12</strong><span>her v přehledu</span></li>
+            <li><strong>až 60 %</strong><span>nejlepší slevy</span></li>
+            <li><strong>3</strong><span>platformy</span></li>
+          </ul>
+        </div>
+
+        <aside class="week-card" id="weekCard" aria-labelledby="weekTitle">
+          <div class="week-ribbon">Hra týdne</div>
+          <div id="weekContent"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="deals section" id="hry">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Slevový přehled</p>
+            <h2>Nejlepší slevy <em>na PC</em></h2>
+          </div>
+          <p class="section-note">Klikni na kartu pro detail. Ceny se přepočítají podle zvolené měny.</p>
+        </div>
+
+        <div class="toolbar glass">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <label class="sr-only" for="search">Hledat hru</label>
+            <input id="search" type="search" placeholder="Hledej hru, studio nebo žánr…" autocomplete="off">
+          </div>
+
+          <div class="filters" role="group" aria-label="Filtrovat podle platformy">
+            <button type="button" class="chip active" data-platform="all" aria-pressed="true">Vše</button>
+            <button type="button" class="chip" data-platform="steam" aria-pressed="false">Steam</button>
+            <button type="button" class="chip" data-platform="epic" aria-pressed="false">Epic</button>
+            <button type="button" class="chip" data-platform="gog" aria-pressed="false">GOG</button>
+          </div>
+        </div>
+
+        <p class="results-line" aria-live="polite">
+          <strong id="resultCount">12</strong> <span id="resultNoun">her</span> nalezeno
+          <span class="results-note" id="resultsNote"></span>
+        </p>
+
+        <div class="grid" id="gameGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="1.6"/><path d="m30 30 8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15 20h10M20 15v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Nic nebylo nalezeno</h3>
+          <p>Zkus jiný klíčový slovo nebo vymaž filtr platformy.</p>
+          <button type="button" class="btn btn-ghost" id="resetFilters">Zobrazit všechny hry</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how section" id="jak">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <p class="eyebrow">Jak to funguje</p>
+            <h2>Tři kroky k <em>lepší ceně</em></h2>
+          </div>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card glass">
+            <span class="step-number">01</span>
+            <h3>Srovnání bez hluk</h3>
+            <p>Hry mají sjednocený přehled slev, původních cen a ušetřených peněz — bez zbytečných přepínání obchodů.</p>
+          </article>
+          <article class="how-card glass">
+            <span class="step-number">02</span>
+            <h3>Filtr a měna přesně podle tebe</h3>
+            <p>Vyber Steam, Epic nebo GOG a přepni mezi CZK a EUR. Ceny i úspory se aktualizují okamžitě.</p>
+          </article>
+          <article class="how-card glass">
+            <span class="step-number">03</span>
+            <h3>Detail a rozhodnutí</h3>
+            <p>Otevři kartu hry, podívej se na popis, platformy a cenu, a pak rozhodni, jestli jít do obchodu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.8 20.2 11l9.2 1.3-6.7 6.5 1.6 9.1L16 23.4 8.9 27.9l1.6-9.1L2.6 12.3l9.2-1.3L16 2.8Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 9.5 17.7 14l4.8.7-3.5 3.4.8 4.8L16 19.4l-4.3 2.5.8-4.8L3.5 14.7l4.8-.7L16 9.5Z" fill="currentColor" opacity=".85"/></svg>
+        </span>
+        <span>ZLATÁ <em>SKŘÍŇ</em></span>
+      </div>
+      <p class="footer-note">Demo stránka bez backendu. Ceny a slevy jsou ilustrativní data. · © 2027 Zlatá skříň</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Zavřít detail">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-cover" id="modalCover"></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalPlatforms"></p>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <ul class="modal-features" id="modalFeatures"></ul>
+        <div class="modal-price">
+          <div class="price-summary">
+            <span class="old-price" id="modalOld"></span>
+            <strong id="modalPrice"></strong>
+            <span class="save" id="modalSave"></span>
+          </div>
+          <a class="btn btn-gold" id="modalCta" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
