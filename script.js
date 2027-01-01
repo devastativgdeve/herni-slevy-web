@@ -264,6 +264,8 @@ const games = [
 const czkFormatter = new Intl.NumberFormat("cs-CZ", {
   style: "currency",
   currency: "CZK",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
 });
 
 const eurFormatter = new Intl.NumberFormat("cs-CZ", {
